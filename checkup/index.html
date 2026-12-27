@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lead the Room Check-up</title>
-<meta name="description" content="A free check-up: twelve agree-or-disagree statements on how you own, read and move, and influence the rooms that matter.">
+<meta name="description" content="A free check-up: twelve yes-or-not-yet statements on how you own, read and move, and influence the rooms that matter.">
 <!--FONTS--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap"><!--/FONTS-->
 <style>
 /* Lead the Room brand: navy page in every mode. --accent fills buttons, --accent-ink is the readable orange for small text. */
@@ -100,7 +100,7 @@ h1 + .hint { margin-top: -6px; } .hint { color: var(--muted); font-size: 14px; }
 const PROTOTYPE = false;
 const CONFIG = {
   key: 'ltr-checkup',            // Prefix for what is saved on the device.
-  version: 'v0.2',
+  version: 'v0.3',
   name: 'LEAD THE ROOM', tagline: 'Anyone can learn to lead any room.', owner: 'Lead the Room', sender: 'hello@' + 'leadtheroommethod.com', // Written in two parts on purpose: Netlify's secrets scan fails the deploy if the MAIL_FROM value appears whole in a file.
   gate: {
     bullets: ['12 quick statements on how you lead the rooms that matter', 'Your mini report now, your full report by email', 'Practical ideas for your next PEAK room (a meeting with more on the line)'],
@@ -110,11 +110,11 @@ const CONFIG = {
   },
   intro: {
     question: 'How well do I lead the rooms that matter?', help: '12 statements about you. It takes about 3 minutes.',
-    steps: ['Read each statement and tap Agree or Disagree. The next one appears by itself.', 'Answer for what you actually do, not what you mean to do.',
+    steps: ['Read each statement and tap Yes or Not yet. The next one appears by itself.', 'Answer for where you are today, not where you\u2019d like to be.',
       'Tap Back if you want to change an answer.', 'At the end you see your mini report, and your full report is emailed to you.'],
     // Short definitions shown under any statement that uses the term: [words to look for, the line shown].
-    hints: [['PEAK room', 'PEAK room: a meeting where there\u2019s more on the line than usual.'], ['central message', 'Central message: the one point you want the room to remember.']],
-    terms: [['A PEAK room', 'is a meeting where there\u2019s more on the line than usual: the outcome, your credibility, or the actions that end up on your desk.'], ['Your central message', 'is the one point you want the room to remember.']]
+    hints: [['PEAK room', 'PEAK room: a meeting where there\u2019s more on the line than usual.'], ['central message', 'Central message: the one point you want the room to remember.'], ['presence', 'Presence: how you speak, breathe, connect, stand and move.']],
+    terms: [['A PEAK room', 'is a meeting where there\u2019s more on the line than usual: the outcome, your credibility, or the actions that end up on your desk.'], ['Your central message', 'is the one point you want the room to remember.'], ['Your presence', 'is how you speak, breathe, connect, stand and move.']]
   },
   // Three parts, four statements each. short = mini report line, long = full report line, session = where the Sprint covers it.
   parts: [
@@ -125,47 +125,47 @@ const CONFIG = {
   // [part number 0-2, statement, paragraph if they agree, paragraph if they disagree]. Four for each part.
   // Never reorder, add or remove these after launch: report links already sent depend on the order.
   statements: [
-    [0, 'I speak up in PEAK rooms without waiting to be invited.',
-      'Keep doing it. A room decides early who it will listen to, and speaking before you\u2019re asked puts you on that list. You don\u2019t need a title for this, as you\u2019ve already found.',
-      'In your next meeting, say one thing in the first five minutes, even if it\u2019s a question. At the Lead the Room Sprint, you\u2019ll learn the Permission Principle: how to give yourself permission to lead from any seat.'],
-    [0, 'I walk into PEAK rooms expecting them to go well.',
-      'Hold on to that. What you expect shows in how you walk in, and a room picks it up before you\u2019ve said a word. Expecting it to go well doesn\u2019t mean ignoring what could go wrong. It means you\u2019ve decided how to start.',
-      'Before your next PEAK room, write down one thing that would make it a good meeting, then look for it. When you join the Lead the Room Sprint, you\u2019ll build the Positive Expectancy Habit, so expecting it to go well becomes your default.'],
-    [0, 'In a PEAK room, I use my voice, breath and posture on purpose to show confidence.',
-      'That\u2019s presence, and you\u2019re treating it as something you do, not something you have. A room reads those signals before it weighs your words. Notice which one you lean on most, so you can reach for it on a hard day.',
+    [0, 'When I feel tense about leading in a PEAK room, I know how to give myself permission to be confident, without waiting for anyone\u2019s approval.',
+      'That\u2019s rare. Most people wait for a title or a nod before they let themselves feel confident. You\u2019ve worked out that nobody else can give you that permission, and nobody can take it away. Lead the Room participants say learning to give themselves permission is one of the biggest things they take from the Sprint.',
+      'Before your next PEAK room, write down three things you\u2019ve achieved that earned you a seat in it, and read them before you walk in. At the Lead the Room Sprint, you\u2019ll learn the Permission Principle: how to give yourself permission to lead from any seat.'],
+    [0, 'When I\u2019m nervous before a PEAK room, I know how to use visualisation and other techniques to set myself up for success.',
+      'Hold on to that. Picturing it going well tells you what to look for, and a room picks up what you expect before you\u2019ve said a word. At the Lead the Room Sprint, visualisation is one of several Positive Expectancy techniques, so you\u2019ll leave with more to draw on.',
+      'Before your next PEAK room, ask yourself one question: what\u2019s the best that can happen? Then picture it for one minute. When you join the Lead the Room Sprint, you\u2019ll build the Positive Expectancy Habit, with visualisation and other techniques to set yourself up.'],
+    [0, 'Under pressure in a PEAK room, I know how to adjust my presence to stay composed and hold the room\u2019s attention.',
+      'You\u2019re treating presence as something you adjust, not something you have. A room reads those signals before it weighs your words. When you join the Lead the Room Sprint, you\u2019ll put names to what you\u2019re doing: five Presence Levers you can adjust one at a time.',
       'Before your first sentence in your next PEAK room, breathe out slowly, then speak without rushing. On Lead the Room you\u2019ll learn how to pull all five Presence Levers: speak, breathe, connect, stand and move.'],
-    [0, 'I use everyday meetings to practise how I show up, at least once a week.',
-      'That\u2019s the habit that makes the rest stick. Everyday meetings are the safe place to try things, so the skill is there when a lot is on the line. Keep it small and keep it weekly.',
+    [0, 'Every week, I use everyday meetings to practise one specific thing about how I show up.',
+      'That\u2019s the habit that makes the rest stick. Everyday meetings are the safe place to try things, so the skill is there when a lot is on the line. In session one of the Sprint, that habit gets a structure: the Practice Loop.',
       'Pick one ordinary meeting this week and try one small thing in it, such as where you sit or how you open. In session one of the Sprint, you\u2019ll set up a Practice Loop that turns everyday meetings into a few minutes of practice a day.'],
-    [1, 'Within the first few minutes of a meeting, I can tell what kind of energy is in the room.',
-      'That\u2019s a real advantage. If you can read a room at the start, you can choose how to begin instead of finding out halfway through. Keep checking, because rooms change and your first read won\u2019t always be your last.',
-      'In your next meeting, spend the first two minutes watching: who is leaning in, who is on their phone, and who hasn\u2019t spoken. At the Lead the Room Sprint, you\u2019ll learn how to read the energy in any room and name what you see.'],
-    [1, 'I know exactly what to do when a room has become combative, chaotic or switched off.',
-      'That\u2019s rare. Most people can see a room has turned and still freeze. Keep adding to what you use, because the move that settles an argument isn\u2019t the one that wakes up a quiet room.',
-      'Next time a room turns, say out loud what you see: \u201cI think we\u2019ve lost some energy. What\u2019s going on?\u201d When you join the Lead the Room Sprint, you\u2019ll learn what to do for each kind of room, so you have a move ready.'],
-    [1, 'Before a PEAK room, I decide the energy I want and how I\u2019ll move the group to it.',
-      'This is what separates leading a room from hoping it goes well. You\u2019ve chosen the energy before you walk in, so you know where you\u2019re taking the group. Keep being specific: the energy for a hard decision isn\u2019t the energy for new ideas.',
-      'Before your next PEAK room, write down one word for the energy you want, then decide how you\u2019ll open to get it. In session two of the Sprint, you\u2019ll learn how to choose the energy a room needs and move the group to it.'],
-    [1, 'I know how to change my plan mid-meeting when the room needs a different kind of energy.',
-      'This is the difference between leading a room and presenting to it. Your plan serves the room, and you\u2019re willing to let it go. Keep a short version of every plan ready for the day you need it.',
-      'Before your next PEAK room, decide one thing you\u2019d do if the room went flat and one thing you\u2019d do if it got heated. On Lead the Room you\u2019ll learn how to shift a room\u2019s energy in the moment.'],
-    [2, 'Before a PEAK room, I always write my central message in one sentence.',
-      'Keep it up. If you can say it in one sentence, the room can repeat it, and what gets repeated gets acted on. Try saying the sentence out loud before you walk in.',
-      'Before your next PEAK room, finish this line on paper: \u201cIf they remember one thing, it\u2019s\u2026\u201d When you join the Lead the Room Sprint, you\u2019ll learn how to build a central message the room repeats.'],
-    [2, 'I usually prefer to present without slides.',
-      'Good instinct. When there are no slides, people look at you, and that\u2019s where trust gets built. Slides still have their place, as support for the point and not as the point.',
-      'In your next update, make your main point before you share your screen, and see what changes in the room. In session three of the Sprint, you\u2019ll learn how to land a point with a central message and a story, so slides become optional.'],
-    [2, 'When I share my expertise, I cut everything the room doesn\u2019t need, even the parts I\u2019m proud of.',
-      'That takes discipline, because the parts you cut are often where your effort went. Leaving them out is what lets your central message land. Keep asking what this room needs today.',
-      'Next time, cut one point you\u2019re proud of and see if anyone misses it. At the Lead the Room Sprint, you\u2019ll learn how to share your knowledge so the room gets what it needs and nothing else.'],
-    [2, 'I have the confidence to tell stories to make my point land (even in PEAK rooms) and often do so.',
-      'Stories are what people retell after the meeting, so yours carry your point into rooms you\u2019re not in. Keep them short and keep them true. Have one ready for each main point.',
-      'Next time, add two sentences about a real person or moment that shows why your point matters. On Lead the Room you\u2019ll learn simple storytelling: a short structure that makes your point stick.']
+    [1, 'Within minutes, I can name the energy in a room: how intense it is, and whether people are focused on the task or on each other.',
+      'That\u2019s a real advantage. Once you can name the energy, you can decide what to do about it instead of only feeling it. At the Lead the Room Sprint, you\u2019ll get a map for this, plus your own Group Dynamics Energy Map Report.',
+      'In your next meeting, watch for the first two minutes, then answer two questions: is this room fast or slow, and are people on the task or on each other? At the Lead the Room Sprint, you\u2019ll learn how to read the energy in any room and name what you see.'],
+    [1, 'I know exactly what to do when I enter a room that is combative, chaotic, complacent or stuck.',
+      'That\u2019s rare. Most people can see a room is in trouble and still freeze. Each of those four needs a different move, and you have one for each. On Lead the Room you\u2019ll add to them, so you have more than one move for each kind of room.',
+      'Next time you walk into a room like that, name what you see out loud: \u201cIt feels like we\u2019re stuck. What\u2019s going on?\u201d When you join the Lead the Room Sprint, you\u2019ll learn what to do for each kind of room, so you have a move ready.'],
+    [1, 'Before every PEAK room, I decide the energy the room needs and plan how I\u2019ll move the group to it.',
+      'This is what separates leading a room from hoping it goes well. You\u2019ve chosen the energy before you walk in, so you know where you\u2019re taking the group. When you join the Lead the Room Sprint, you\u2019ll get a method that helps you plan the energy for any PEAK room.',
+      'Before your next PEAK room, write down one word for the energy the room needs, then decide how you\u2019ll open to get it. In session two of the Sprint, you\u2019ll learn how to choose the energy a room needs and move the group to it.'],
+    [1, 'When the energy in a room is wrong for what we need to do, I know how to shift it, even when I\u2019m not the most senior person there.',
+      'This is leading without the title. You don\u2019t wait for the senior person to fix the room. In session two of the Sprint, you\u2019ll widen your range, because the move that settles an argument isn\u2019t the one that wakes up a quiet room.',
+      'Before your next PEAK room, decide one thing you\u2019d do if the room went flat and one thing you\u2019d do if it got heated. On Lead the Room you\u2019ll learn how to shift a room\u2019s energy in the moment, from any seat.'],
+    [2, 'Before every PEAK room, I write my central message in one sentence so it\u2019s repeatable and memorable.',
+      'Keep it up. If the room can repeat your message, it travels, and what gets repeated gets acted on. At the Lead the Room Sprint, you\u2019ll sharpen it against three tests: repeatable, essential and memorable.',
+      'Before your next PEAK room, finish this line on paper: \u201cIf they remember one thing, it\u2019s\u2026\u201d Then say it out loud and see if it sticks. When you join the Lead the Room Sprint, you\u2019ll learn how to build a central message the room repeats.'],
+    [2, 'When I share my expertise, I limit myself to the three things the room needs most and cut the rest, even the parts I\u2019m proud of.',
+      'That takes discipline, because the parts you cut are often where your effort went. Three things land, and ten get lost. On Lead the Room you\u2019ll get techniques to avoid the Curse of Knowledge: the trap of forgetting what it\u2019s like not to know what you know.',
+      'Next time, pick the three things the room needs most and cut one point you\u2019re proud of. See if anyone misses it. In session three of the Sprint, you\u2019ll learn how to share your knowledge so the room gets what it needs and nothing else.'],
+    [2, 'I often use stories and anecdotes to prompt action, change beliefs and build connection.',
+      'Most people know stories work and still leave them out when it counts. You don\u2019t. In session three of the Sprint, you\u2019ll get clearer on which story to use when: to prompt action, change a belief or build connection.',
+      'In your next PEAK room, tell one short anecdote, even a two-sentence one, and notice what it does to the room. At the Lead the Room Sprint, you\u2019ll learn when to use a story: to prompt action, change a belief or build connection.'],
+    [2, 'I know how to tell a simple story with a clear structure that ends on one point people remember.',
+      'Stories are what people retell after the meeting, so yours carry your point into rooms you\u2019re not in. When you join the Lead the Room Sprint, you\u2019ll learn a simple structure you can reuse for any story.',
+      'Next time, tell a real moment in three sentences: where you were, what happened, and the point it makes. On Lead the Room you\u2019ll learn simple storytelling: a short structure that makes your point stick.']
   ],
   // Optional. Statement numbers 1-12, highest impact first. Adds "Your strengths" and "Where to start" (top 3 each) to the full report. [] = off.
   rank: [],
   yay: ['Nice one!', 'Spot on!', 'Great work!', 'Love it!', 'Perfect!', 'Keep it up!'],
-  nudge: ['Not yet.', 'One to try.', 'Easy win here.', 'Worth a go.', 'Next step.', 'Start small.'],
+  nudge: ['Try this.', 'One to try.', 'Start here.', 'Worth a go.', 'Next step.', 'Start small.'],
   // Short personal note at the top of the full report, one string per paragraph.
   note: ['Thanks for taking the Lead the Room Check-up. You\u2019ll be tempted to go straight to your crosses and feel bad about them. Instead, pick one statement you\u2019d like to answer differently a month from now, and start there.', 'Jason and Michele'],
   // Paste an iframe embed code between the backticks. Empty shows nothing.
@@ -202,12 +202,12 @@ const CONFIG = {
   const ring = (now, was) => { const L = 2 * Math.PI * 86;
     return '<div class="score"><div class="ring" role="img" aria-label="' + now + ' out of 100"><svg viewBox="0 0 196 196" aria-hidden="true"><circle cx="98" cy="98" r="86"/>' +
       (now ? '<circle class="arc" cx="98" cy="98" r="86" stroke-dasharray="' + L.toFixed(1) + '" stroke-dashoffset="' + (L * (1 - now / 100)).toFixed(1) + '"/>' : '') +
-      '</svg><div><b>' + now + '</b>out of 100</div></div>' + (was == null ? '' : '<span>Last time ' + was + '</span>') + '<span>The share of statements you agreed with.</span></div>'; };
+      '</svg><div><b>' + now + '</b>out of 100</div></div>' + (was == null ? '' : '<span>Last time ' + was + '</span>') + '<span>The share of statements you said yes to.</span></div>'; };
   const agreed = (a, k) => Q.filter(q => q.p === k && a[q.i]).length;
   const summary = a => '<div>' + C.parts.map((p, k) => { const n = agreed(a, k);
-    return '<div class="sum">' + icon(p) + '<div><b>' + esc(p.name) + '</b><p>' + esc(p.short) + '</p><div class="segs" role="img" aria-label="' + n + ' of ' + PER + ' agreed">' +
+    return '<div class="sum">' + icon(p) + '<div><b>' + esc(p.name) + '</b><p>' + esc(p.short) + '</p><div class="segs" role="img" aria-label="' + n + ' of ' + PER + ' yes">' +
       Array.from({ length: PER }, (_, i) => '<i' + (i < n ? ' class="on"' : '') + '></i>').join('') + '</div></div></div>'; }).join('') + '</div>';
-  const pick = (q, yes, more) => '<div class="pick">' + mark(yes) + '<div><span class="sr">' + (yes ? 'Agree: ' : 'Disagree: ') + '</span><strong>' + esc(q.t) + '</strong>' +
+  const pick = (q, yes, more) => '<div class="pick">' + mark(yes) + '<div><span class="sr">' + (yes ? 'Yes: ' : 'Not yet: ') + '</span><strong>' + esc(q.t) + '</strong>' +
     (more ? '<p><b class="' + (yes ? 'yay' : 'nudge') + '">' + esc((yes ? C.yay : C.nudge)[q.i % (yes ? C.yay : C.nudge).length]) + '</b> ' + esc(yes ? q.y : q.n) + '</p>' : '') + '</div></div>';
   const full = a => '<div>' + C.parts.map((p, k) => '<div class="res"><h2>' + icon(p) + esc(p.name) + '</h2><p>' + esc(p.long) + '</p>' +
     Q.filter(q => q.p === k).sort((x, y) => a[y.i] - a[x.i]).map(q => pick(q, a[q.i], true)).join('') + '</div>').join('') + '</div>';
@@ -250,7 +250,7 @@ const CONFIG = {
     } else {
       const cur = answers[step - 1];
       box.innerHTML = '<h1 tabindex="-1">' + esc(Q[step - 1].t) + '</h1>' + (C.intro.hints || []).filter(([k]) => Q[step - 1].t.toLowerCase().includes(k.toLowerCase())).map(([, d]) => '<p class="hint">' + esc(d) + '</p>').join('') + '<div class="opts" role="group" aria-label="Your answer">' +
-        [['Agree', true], ['Disagree', false]].map(([s, v]) => '<button type="button" data-v="' + v + '" aria-pressed="' + (cur === v) + '">' + s + '</button>').join('') + '</div>';
+        [['Yes', true], ['Not yet', false]].map(([s, v]) => '<button type="button" data-v="' + v + '" aria-pressed="' + (cur === v) + '">' + s + '</button>').join('') + '</div>';
     }
     if (focus) { const h = box.querySelector('h1'); if (h) h.focus(); scrollTo(0, 0); }
   }
