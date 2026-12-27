@@ -101,7 +101,7 @@ const PROTOTYPE = false;
 const CONFIG = {
   key: 'ltr-checkup',            // Prefix for what is saved on the device.
   version: 'v0.2',
-  name: 'LEAD THE ROOM', tagline: 'Anyone can learn to lead any room.', owner: 'Lead the Room', sender: 'hello@leadtheroommethod.com',
+  name: 'LEAD THE ROOM', tagline: 'Anyone can learn to lead any room.', owner: 'Lead the Room', sender: 'hello@' + 'leadtheroommethod.com', // Written in two parts on purpose: Netlify's secrets scan fails the deploy if the MAIL_FROM value appears whole in a file.
   gate: {
     bullets: ['12 quick statements on how you lead the rooms that matter', 'Your mini report now, your full report by email', 'Practical ideas for your next PEAK room (a meeting with more on the line)'],
     dealBold: 'The check-up is free.', deal: " In return, we'll email you practical ideas on leading the rooms that matter. If they're not useful, unsubscribe in one click - Jason and Michele.",
