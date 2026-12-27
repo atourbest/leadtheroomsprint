@@ -377,9 +377,10 @@ li{margin-bottom:10px}
 <li>I will take a small action in a real meeting each day.</li>
 <li>I will share what I tried, and listen to others.</li>
 </ol>
-<label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:18px;font-weight:800;padding:18px 20px;border:1px solid #2c3160;border-radius:8px;margin-bottom:16px"><input type="checkbox" id="agree" style="flex:none;width:22px;height:22px;margin-top:2px;accent-color:#f05a3c"><span>I agree with the three commitments.</span></label>
-<a id="buy-go" class="btn" href="#commit" style="width:100%;box-sizing:border-box;text-align:center;display:none">Secure my place for $300</a>
-<button id="buy-wait" disabled style="width:100%;padding:16px 30px;border-radius:8px;border:1px solid #2c3160;background:#151838;color:#c3c7e0;font-weight:800;font-size:18px;font-family:inherit">Tick the box ☝️ to secure your place</button>
+<label id="agree-label" style="display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:18px;font-weight:800;padding:18px 20px;border:1px solid #2c3160;border-radius:8px;margin-bottom:16px"><input type="checkbox" id="agree" style="flex:none;width:22px;height:22px;margin-top:2px;accent-color:#f05a3c"><span>I agree with the three commitments.</span></label>
+<p id="buy-warn" role="alert" style="font-weight:800;color:#f9a03b;margin:0 0 14px;display:none">Please tick the box above first. It confirms you agree with the three commitments.</p>
+<button class="btn" id="buy-btn" type="button" style="border:0;cursor:pointer;font-family:inherit;font-size:24px;padding:22px 20px;box-shadow:0 0 0 3px #0e1029,0 0 0 5px #f9a03b,0 10px 28px rgba(240,90,60,.45)">Yes, I’m in</button>
+<p id="buy-nolink" class="muted" style="margin:12px 0 0;text-align:center;font-size:15px;display:none">[The payment page opens here once the checkout link is added.]</p>
 </div>
 <div class="card" style="margin-top:24px">
 <h3 style="font-size:22px;margin-bottom:16px;display:flex;align-items:center;gap:14px"><span style="flex:none;width:44px;height:44px;border-radius:8px;background:#0e1029;border:1px solid #2c3160;display:flex;align-items:center;justify-content:center" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#f05a3c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span>Why we ask for your commitment</h3>
@@ -449,10 +450,21 @@ li{margin-bottom:10px}
 </div>
 <script>
 (function(){
-  var box=document.getElementById('agree'),go=document.getElementById('buy-go'),wait=document.getElementById('buy-wait');
-  if(!box||!go||!wait)return;
-  function sync(){go.style.display=box.checked?'block':'none';wait.style.display=box.checked?'none':'block';}
-  box.addEventListener('change',sync);sync();
+  var CHECKOUT_URL='';
+  var box=document.getElementById('agree'),label=document.getElementById('agree-label'),btn=document.getElementById('buy-btn'),warn=document.getElementById('buy-warn'),nolink=document.getElementById('buy-nolink');
+  if(!box||!btn||!warn)return;
+  function clear(){warn.style.display='none';if(nolink)nolink.style.display='none';if(label)label.style.borderColor='#2c3160';}
+  box.addEventListener('change',clear);
+  btn.addEventListener('click',function(){
+    if(!box.checked){
+      warn.style.display='block';
+      if(label){label.style.borderColor='#f9a03b';label.scrollIntoView({block:'center',behavior:'smooth'});}
+      box.focus({preventScroll:true});
+      return;
+    }
+    if(CHECKOUT_URL){window.location.href=CHECKOUT_URL;}
+    else if(nolink){nolink.style.display='block';}
+  });
 })();
 </script>
 </body>
