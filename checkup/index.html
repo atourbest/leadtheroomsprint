@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lead the Room Check-up</title>
+<meta name="description" content="A free check-up: twelve agree-or-disagree statements on how you own, read and move, and influence the rooms that matter.">
+<!--FONTS--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap"><!--/FONTS-->
+<style>
+/* Lead the Room brand: navy page in every mode. --accent fills buttons, --accent-ink is the readable orange for small text. */
+:root { color-scheme: dark;
+  --accent: #e02f75; --on-accent: #FFFFFF; --accent-ink: #f9a03b; --tint: #151838;
+  --bg: #0e1029; --surface: #1b1f45; --fg: #FFFFFF; --muted: #c3c7e0; --line: #2c3160; --good: #22A35A; --bad: #D94A4A;
+  --grad: linear-gradient(90deg,#e02f75 0%,#f05a3c 55%,#f9a03b 100%);
+  --display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.5 var(--body); padding: max(20px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom)); }
+.app { max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+p { margin: 0; }
+h1, h2 { margin: 0; font-family: var(--display); font-weight: 800; line-height: 1.25; }
+h1 { font-size: 28px; line-height: 1.2; text-wrap: balance; } h2 { font-size: 20px; } h1:focus { outline: none; }
+.brand { text-align: center; } .brand b { font: 400 22px/1.2 'Archivo Black', var(--display); letter-spacing: .01em; display: inline-block; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; } .brand span { font-size: 14px; color: var(--muted); display: block; }
+.bar-row { display: flex; align-items: center; gap: 10px; }
+.bar { flex: 1; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.bar div { height: 100%; width: 0; background: var(--grad); transition: width .25s ease; }
+.count { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.count:empty { display: none; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 24px 20px; display: flex; flex-direction: column; gap: 16px; }
+.eyebrow { font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); }
+.help { color: var(--muted); font-size: 15px; }
+.title { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; }
+.nav { display: flex; gap: 12px; }
+button, a.btn { font: 700 17px var(--body); min-height: 48px; padding: 0 18px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.primary { flex: 1 1 0; background: var(--accent) !important; color: var(--on-accent) !important; border-color: var(--accent) !important; }
+/* Directional buttons (Back, Start, Next) carry the brand gradient: filled for forward, outlined for back. */
+.nav .primary { background: var(--grad) !important; border-color: transparent !important; background-origin: border-box !important; }
+#back { border-color: transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--grad) border-box; }
+:is(button, a, input):focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 2px; }
+.opts { display: flex; flex-direction: column; gap: 16px; }
+.opts button { text-align: start; min-height: 68px; background: var(--bg); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.opts button[aria-pressed="true"], .opts button:active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.how { margin: 0; padding: 0; list-style: none; counter-reset: n; display: flex; flex-direction: column; gap: 12px; }
+.how li { display: flex; gap: 12px; counter-increment: n; }
+.how li::before { content: counter(n); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+h1 + .hint { margin-top: -6px; } .hint { color: var(--muted); font-size: 14px; }
+.terms { border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: var(--muted); } .terms b { color: var(--fg); }
+.pico { width: 32px; height: 32px; flex: none; fill: var(--accent-ink); stroke: var(--accent-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sent { display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid var(--line); border-radius: 8px; font-size: 15px; background: var(--bg); } .sent h1 { font-size: 20px; } .sent small { font-size: 13px; color: var(--muted); } .sent a.btn { margin-top: 6px; flex: none; }
+.vid { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #111; }
+.vid iframe, .vid video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.score { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; color: var(--muted); font-size: 14px; }
+.ring { position: relative; width: 196px; height: 196px; } .ring svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 12; stroke: var(--line); } .ring .arc { stroke: var(--good); stroke-linecap: round; }
+.ring div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; } .ring b { font: 800 60px/1 var(--display); color: var(--fg); }
+.sum { display: grid; grid-template-columns: 32px 1fr; column-gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); } .sum:last-child { border-bottom: 1px solid var(--line); }
+.sum b { font: 800 18px/1.2 var(--display); display: block; } .sum p { font-size: 14px; color: var(--muted); }
+.segs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin-top: 8px; } .segs i { height: 14px; border-radius: 3px; background: var(--line); } .segs .on { background: var(--good); }
+.res { padding: 16px 14px; margin: 0 -14px; border-radius: 8px; } .res:nth-child(odd) { background: var(--tint); } .res h2 { display: flex; align-items: center; gap: 10px; font-size: 22px; } .res > p { font-size: 14px; color: var(--muted); margin: 6px 0 10px; }
+.pick { display: grid; grid-template-columns: 24px 1fr; column-gap: 12px; padding: 12px 0 6px; border-top: 1px solid var(--line); } .pick strong { font-weight: 700; } .pick p { margin-top: 6px; font-size: 15px; color: var(--muted); }
+.ico { width: 24px; height: 24px; } .ico path { fill: none; stroke: #FFF; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } .ico.up circle { fill: var(--good); } .ico.down circle { fill: var(--bad); }
+.yay { color: var(--good); } .nudge { color: var(--accent-ink); }
+.note { display: flex; flex-direction: column; gap: 8px; }
+.card { background: var(--bg); border: 1px solid var(--accent-ink); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; font-size: 15px; } .card b { font: 800 18px/1.2 var(--display); } .card .btn { flex: none; min-height: 44px; font-size: 15px; } .card .gap { color: var(--accent-ink); font-weight: 700; }
+.foot { font-size: 13px; color: var(--muted); text-align: center; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* Sign-up sheet, over the blurred page. */
+.gate { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(8, 9, 24, .6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.sheet { background: #1b1f45; color: #FFFFFF; border-radius: 22px 22px 0 0; padding: 22px 24px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; max-width: 520px; width: 100%; margin: 0 auto; max-height: 100dvh; overflow-y: auto; font-size: 15px; line-height: 1.4; }
+.sheet .name { text-align: center; font: 400 18px/1.1 'Archivo Black', var(--display); } .sheet .name span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sheet h2 { text-align: center; font-size: 30px; letter-spacing: .08em; margin-top: -6px; color: #FFF; }
+.sheet ul { margin: 0; padding: 0 0 12px; list-style: none; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid rgba(255, 255, 255, .22); }
+.sheet li { padding-left: 28px; position: relative; } .sheet li::before { content: ''; position: absolute; left: 3px; top: 4px; width: 14px; height: 7px; border: solid #f9a03b; border-width: 0 0 3px 3px; transform: rotate(-45deg); }
+.sheet input[type=email] { width: 100%; min-height: 52px; padding: 0 16px; border-radius: 8px; border: 1.5px solid #454b85; background: #0e1029; color: #FFFFFF; font: 16px var(--body); } .sheet input[aria-invalid="true"] { border-color: #f9a03b; }
+.sheet label { display: flex; gap: 12px; font-size: 14px; color: #c3c7e0; }
+.sheet input[type=checkbox] { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--accent); }
+.sheet .err { margin-top: -6px; font-size: 14px; color: #f9a03b; } .sheet .fine { text-align: center; font-size: 13px; color: #c3c7e0; } .sheet .primary { flex: none; min-height: 54px; border-radius: 8px; font-family: var(--display); }
+@media (max-height: 720px) { .sheet { gap: 9px; padding-top: 14px; font-size: 14px; } .sheet h2 { font-size: 24px; } .sheet .primary, .sheet input[type=email] { min-height: 46px; } }
+</style></head><body>
+<div class="app">
+  <div class="brand"><b id="bName"></b><span id="bTag"></span></div>
+  <div class="bar-row"><div class="bar" aria-hidden="true"><div id="bar"></div></div><span class="count" id="count"></span></div>
+  <section class="step" id="box"></section>
+  <div class="nav"><button id="back" type="button">Back</button><button class="primary" id="next" type="button">Start</button></div>
+  <p class="foot" id="foot"></p>
+</div>
+<div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <form class="sheet" id="gForm" novalidate>
+    <p class="name"><span id="gName"></span></p><h2 id="gTitle">CHECK-UP</h2><ul id="gList"></ul><p id="gDeal"></p>
+    <input type="email" id="gEmail" placeholder="your@email.com" autocomplete="email" inputmode="email" aria-label="Your email" aria-describedby="gErrEmail">
+    <p class="err" id="gErrEmail" role="alert" hidden>Enter your email so we can send your report.</p>
+    <label><input type="checkbox" id="gAgree" aria-describedby="gErrAgree"><span id="gConsent"></span></label>
+    <p class="err" id="gErrAgree" role="alert" hidden>Tick the box to start your check-up.</p>
+    <button type="submit" class="primary" id="gGo">Start my check-up</button>
+    <p class="err" id="gMsg" role="status" hidden></p><p class="fine" id="gFine"></p>
+  </form>
+</div>
+<script>
+// PROTOTYPE = true: nothing is sent anywhere. Sign-up is accepted on the device only and the full report opens in the page.
+// Set to false on the live site, once the two Netlify functions and SendFox are set up.
+const PROTOTYPE = false;
+const CONFIG = {
+  key: 'ltr-checkup',            // Prefix for what is saved on the device.
+  version: 'v0.2',
+  name: 'LEAD THE ROOM', tagline: 'Anyone can learn to lead any room.', owner: 'Lead the Room', sender: 'hello@leadtheroommethod.com',
+  gate: {
+    bullets: ['12 quick statements on how you lead the rooms that matter', 'Your mini report now, your full report by email', 'Practical ideas for your next PEAK room (a meeting with more on the line)'],
+    dealBold: 'The check-up is free.', deal: " In return, we'll email you practical ideas on leading the rooms that matter. If they're not useful, unsubscribe in one click - Jason and Michele.",
+    consent: 'Yes, send me my report and other simple ways to lead the rooms that matter. I can unsubscribe at any time.',
+    fine: 'We only add your email to our list. Your answers travel inside the private report link we email you.'
+  },
+  intro: {
+    question: 'How well do I lead the rooms that matter?', help: '12 statements about you. It takes about 3 minutes.',
+    steps: ['Read each statement and tap Agree or Disagree. The next one appears by itself.', 'Answer for what you actually do, not what you mean to do.',
+      'Tap Back if you want to change an answer.', 'At the end you see your mini report, and your full report is emailed to you.'],
+    // Short definitions shown under any statement that uses the term: [words to look for, the line shown].
+    hints: [['PEAK room', 'PEAK room: a meeting where there\u2019s more on the line than usual.'], ['central message', 'Central message: the one point you want the room to remember.']],
+    terms: [['A PEAK room', 'is a meeting where there\u2019s more on the line than usual: the outcome, your credibility, or the actions that end up on your desk.'], ['Your central message', 'is the one point you want the room to remember.']]
+  },
+  // Three parts, four statements each. short = mini report line, long = full report line, session = where the Sprint covers it.
+  parts: [
+    { name: 'Own the Room', short: 'How you show up.', long: 'Confidence is what a room sees first. Owning the room means you show up well, with or without a title.', session: 'session one of the Sprint, on Tuesday 2 March', icon: '<path d="M3.5 8.5l4.5 4L12 5.5l4 7 4.5-4L19 18H5z"/>' },
+    { name: 'Read and Move the Room', short: 'How you read a room\u2019s energy, and shift it.', long: 'You can\u2019t direct the people in a room. You have to bring them with you, and that starts with reading where they are.', session: 'session two of the Sprint, on Tuesday 9 March', icon: '<circle cx="12" cy="12" r="3.8"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>' },
+    { name: 'Influence the Room', short: 'How you land what you know.', long: 'A room acts on one clear point. Influencing the room means sharing what it needs, in a message and a story people remember.', session: 'session three of the Sprint, on Tuesday 16 March', icon: '<path d="M5.5 4.5h13a2 2 0 012 2v8a2 2 0 01-2 2H12l-4.5 3.8v-3.8h-2a2 2 0 01-2-2v-8a2 2 0 012-2z"/>' }
+  ],
+  // [part number 0-2, statement, paragraph if they agree, paragraph if they disagree]. Four for each part.
+  // Never reorder, add or remove these after launch: report links already sent depend on the order.
+  statements: [
+    [0, 'I speak up in PEAK rooms without waiting to be invited.',
+      'Keep doing it. A room decides early who it will listen to, and speaking before you\u2019re asked puts you on that list. You don\u2019t need a title for this, as you\u2019ve already found.',
+      'In your next meeting, say one thing in the first five minutes, even if it\u2019s a question. At the Lead the Room Sprint, you\u2019ll learn the Permission Principle: how to give yourself permission to lead from any seat.'],
+    [0, 'I walk into PEAK rooms expecting them to go well.',
+      'Hold on to that. What you expect shows in how you walk in, and a room picks it up before you\u2019ve said a word. Expecting it to go well doesn\u2019t mean ignoring what could go wrong. It means you\u2019ve decided how to start.',
+      'Before your next PEAK room, write down one thing that would make it a good meeting, then look for it. When you join the Lead the Room Sprint, you\u2019ll build the Positive Expectancy Habit, so expecting it to go well becomes your default.'],
+    [0, 'In a PEAK room, I use my voice, breath and posture on purpose to show confidence.',
+      'That\u2019s presence, and you\u2019re treating it as something you do, not something you have. A room reads those signals before it weighs your words. Notice which one you lean on most, so you can reach for it on a hard day.',
+      'Before your first sentence in your next PEAK room, breathe out slowly, then speak without rushing. On Lead the Room you\u2019ll learn how to pull all five Presence Levers: speak, breathe, connect, stand and move.'],
+    [0, 'I use everyday meetings to practise how I show up, at least once a week.',
+      'That\u2019s the habit that makes the rest stick. Everyday meetings are the safe place to try things, so the skill is there when a lot is on the line. Keep it small and keep it weekly.',
+      'Pick one ordinary meeting this week and try one small thing in it, such as where you sit or how you open. In session one of the Sprint, you\u2019ll set up a Practice Loop that turns everyday meetings into a few minutes of practice a day.'],
+    [1, 'Within the first few minutes of a meeting, I can tell what kind of energy is in the room.',
+      'That\u2019s a real advantage. If you can read a room at the start, you can choose how to begin instead of finding out halfway through. Keep checking, because rooms change and your first read won\u2019t always be your last.',
+      'In your next meeting, spend the first two minutes watching: who is leaning in, who is on their phone, and who hasn\u2019t spoken. At the Lead the Room Sprint, you\u2019ll learn how to read the energy in any room and name what you see.'],
+    [1, 'I know exactly what to do when a room has become combative, chaotic or switched off.',
+      'That\u2019s rare. Most people can see a room has turned and still freeze. Keep adding to what you use, because the move that settles an argument isn\u2019t the one that wakes up a quiet room.',
+      'Next time a room turns, say out loud what you see: \u201cI think we\u2019ve lost some energy. What\u2019s going on?\u201d When you join the Lead the Room Sprint, you\u2019ll learn what to do for each kind of room, so you have a move ready.'],
+    [1, 'Before a PEAK room, I decide the energy I want and how I\u2019ll move the group to it.',
+      'This is what separates leading a room from hoping it goes well. You\u2019ve chosen the energy before you walk in, so you know where you\u2019re taking the group. Keep being specific: the energy for a hard decision isn\u2019t the energy for new ideas.',
+      'Before your next PEAK room, write down one word for the energy you want, then decide how you\u2019ll open to get it. In session two of the Sprint, you\u2019ll learn how to choose the energy a room needs and move the group to it.'],
+    [1, 'I know how to change my plan mid-meeting when the room needs a different kind of energy.',
+      'This is the difference between leading a room and presenting to it. Your plan serves the room, and you\u2019re willing to let it go. Keep a short version of every plan ready for the day you need it.',
+      'Before your next PEAK room, decide one thing you\u2019d do if the room went flat and one thing you\u2019d do if it got heated. On Lead the Room you\u2019ll learn how to shift a room\u2019s energy in the moment.'],
+    [2, 'Before a PEAK room, I always write my central message in one sentence.',
+      'Keep it up. If you can say it in one sentence, the room can repeat it, and what gets repeated gets acted on. Try saying the sentence out loud before you walk in.',
+      'Before your next PEAK room, finish this line on paper: \u201cIf they remember one thing, it\u2019s\u2026\u201d When you join the Lead the Room Sprint, you\u2019ll learn how to build a central message the room repeats.'],
+    [2, 'I usually prefer to present without slides.',
+      'Good instinct. When there are no slides, people look at you, and that\u2019s where trust gets built. Slides still have their place, as support for the point and not as the point.',
+      'In your next update, make your main point before you share your screen, and see what changes in the room. In session three of the Sprint, you\u2019ll learn how to land a point with a central message and a story, so slides become optional.'],
+    [2, 'When I share my expertise, I cut everything the room doesn\u2019t need, even the parts I\u2019m proud of.',
+      'That takes discipline, because the parts you cut are often where your effort went. Leaving them out is what lets your central message land. Keep asking what this room needs today.',
+      'Next time, cut one point you\u2019re proud of and see if anyone misses it. At the Lead the Room Sprint, you\u2019ll learn how to share your knowledge so the room gets what it needs and nothing else.'],
+    [2, 'I have the confidence to tell stories to make my point land (even in PEAK rooms) and often do so.',
+      'Stories are what people retell after the meeting, so yours carry your point into rooms you\u2019re not in. Keep them short and keep them true. Have one ready for each main point.',
+      'Next time, add two sentences about a real person or moment that shows why your point matters. On Lead the Room you\u2019ll learn simple storytelling: a short structure that makes your point stick.']
+  ],
+  // Optional. Statement numbers 1-12, highest impact first. Adds "Your strengths" and "Where to start" (top 3 each) to the full report. [] = off.
+  rank: [],
+  yay: ['Nice one!', 'Spot on!', 'Great work!', 'Love it!', 'Perfect!', 'Keep it up!'],
+  nudge: ['Not yet.', 'One to try.', 'Easy win here.', 'Worth a go.', 'Next step.', 'Start small.'],
+  // Short personal note at the top of the full report, one string per paragraph.
+  note: ['Thanks for taking the Lead the Room Check-up. You\u2019ll be tempted to go straight to your crosses and feel bad about them. Instead, pick one statement you\u2019d like to answer differently a month from now, and start there.', 'Jason and Michele'],
+  // Paste an iframe embed code between the backticks. Empty shows nothing.
+  videoSummary: ``, videoReport: ``,
+  // Offer card at the end of both reports. null = none.
+  offer: { title: 'The Lead the Room Sprint', text: 'Three live virtual sessions in March 2027, one for each part of this check-up. Limited to 16 places.', button: 'See the Sprint', url: 'https://leadtheroomsprint.com/index27.html' }
+};
+
+// ───────────── NOTHING BELOW NEEDS TO CHANGE ─────────────
+{
+  const C = CONFIG, $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = t => new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  const get = k => { try { return localStorage.getItem(C.key + k); } catch { return null; } };
+  const put = (k, v) => { try { localStorage.setItem(C.key + k, v); } catch {} };
+  const Q = C.statements.map(([p, t, y, n], i) => ({ p, t, y, n, i })), N = Q.length, PER = N / C.parts.length;
+
+  // Answers are kept as a list of 12: true = agree, false = disagree, null = not answered yet.
+  let checks = []; try { checks = JSON.parse(get('-checks')) || []; } catch {}
+  const save = () => put('-checks', JSON.stringify(checks));
+  const blank = () => Array(N).fill(null), scoreOf = a => Math.round(a.filter(Boolean).length / N * 100);
+
+  // The report link carries the answers: ?r=<12 answers as bits>-<day>, both in base 36. Nothing is stored on a server.
+  const toCode = r => r.a.reduce((b, v, i) => v ? b | 1 << i : b, 0).toString(36) + '-' + Math.floor(r.date / 864e5).toString(36);
+  const fromCode = c => { const m = /^([0-9a-z]{1,3})-([0-9a-z]{1,4})$/.exec(c || ''); if (!m) return null;
+    const b = parseInt(m[1], 36); return b < 1 << N ? { a: Q.map((q, i) => !!(b & 1 << i)), date: parseInt(m[2], 36) * 864e5 } : null; };
+  const params = new URLSearchParams(location.search);
+  let linked = fromCode(params.get('r'));
+
+  const icon = p => '<svg class="pico" viewBox="0 0 24 24" aria-hidden="true">' + p.icon + '</svg>';
+  const mark = yes => '<svg class="ico ' + (yes ? 'up' : 'down') + '" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="' + (yes ? 'M7 12.5l3.4 3.4L17 9' : 'M8.5 8.5l7 7M15.5 8.5l-7 7') + '"/></svg>';
+  const video = code => code.trim() ? '<div class="vid">' + code + '</div>' : '';
+  const title = (t, d) => '<div class="title"><h2>' + t + '</h2><span class="eyebrow">' + esc(fmt(d)) + '</span></div>';
+  const ring = (now, was) => { const L = 2 * Math.PI * 86;
+    return '<div class="score"><div class="ring" role="img" aria-label="' + now + ' out of 100"><svg viewBox="0 0 196 196" aria-hidden="true"><circle cx="98" cy="98" r="86"/>' +
+      (now ? '<circle class="arc" cx="98" cy="98" r="86" stroke-dasharray="' + L.toFixed(1) + '" stroke-dashoffset="' + (L * (1 - now / 100)).toFixed(1) + '"/>' : '') +
+      '</svg><div><b>' + now + '</b>out of 100</div></div>' + (was == null ? '' : '<span>Last time ' + was + '</span>') + '<span>The share of statements you agreed with.</span></div>'; };
+  const agreed = (a, k) => Q.filter(q => q.p === k && a[q.i]).length;
+  const summary = a => '<div>' + C.parts.map((p, k) => { const n = agreed(a, k);
+    return '<div class="sum">' + icon(p) + '<div><b>' + esc(p.name) + '</b><p>' + esc(p.short) + '</p><div class="segs" role="img" aria-label="' + n + ' of ' + PER + ' agreed">' +
+      Array.from({ length: PER }, (_, i) => '<i' + (i < n ? ' class="on"' : '') + '></i>').join('') + '</div></div></div>'; }).join('') + '</div>';
+  const pick = (q, yes, more) => '<div class="pick">' + mark(yes) + '<div><span class="sr">' + (yes ? 'Agree: ' : 'Disagree: ') + '</span><strong>' + esc(q.t) + '</strong>' +
+    (more ? '<p><b class="' + (yes ? 'yay' : 'nudge') + '">' + esc((yes ? C.yay : C.nudge)[q.i % (yes ? C.yay : C.nudge).length]) + '</b> ' + esc(yes ? q.y : q.n) + '</p>' : '') + '</div></div>';
+  const full = a => '<div>' + C.parts.map((p, k) => '<div class="res"><h2>' + icon(p) + esc(p.name) + '</h2><p>' + esc(p.long) + '</p>' +
+    Q.filter(q => q.p === k).sort((x, y) => a[y.i] - a[x.i]).map(q => pick(q, a[q.i], true)).join('') + '</div>').join('') + '</div>';
+  const top3 = (head, a, yes) => { const l = C.rank.map(n => Q[n - 1]).filter(q => a[q.i] === yes).slice(0, 3); return l.length ? '<div><h2>' + head + '</h2>' + l.map(q => pick(q, yes)).join('') + '</div>' : ''; };
+  // The part with the fewest agreed statements, if any part has a gap. Ties go to the earlier session.
+  const gap = a => { let best = -1, low = PER; C.parts.forEach((p, k) => { const n = agreed(a, k); if (n < low) { low = n; best = k; } }); return best < 0 ? '' :
+    '<span class="gap">Your biggest opportunity is ' + esc(C.parts[best].name) + '. That\u2019s ' + esc(C.parts[best].session) + '.</span>'; };
+  const offer = a => C.offer ? '<div class="card"><b>' + esc(C.offer.title) + '</b>' + (a ? gap(a) : '') + '<span>' + esc(C.offer.text) + '</span><a class="btn primary" href="' + esc(C.offer.url) + '" target="_blank" rel="noopener">' + esc(C.offer.button) + '</a></div>' : '';
+
+  const post = (fn, data) => PROTOTYPE ? new Promise(ok => setTimeout(ok, 300)) : fetch('/.netlify/functions/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+    .then(r => r.json().catch(() => ({})).then(d => { if (!r.ok || !d.success) throw new Error(d.error || 'Something went wrong. Please try again.'); }));
+  // At every finish: email the link. If that fails, the page shows the link instead, so nobody is left without a report.
+  const sendReport = r => { if (PROTOTYPE) { r.mail = 'ready'; return save(); } r.mail = 'sending'; save();
+    post('checkup-report', { email: get('-email'), code: toCode(r), id: r.id }).then(() => { r.mail = 'sent'; }, () => { r.mail = 'failed'; }).then(() => { save(); if (shown === r) render(); }); };
+
+  let step = 0, answers = blank(), shown = null, moving = false;
+
+  function render(focus) {
+    const box = $('box'), done = !!(linked || shown);
+    $('bar').style.width = (done ? 100 : step / (N + 1) * 100) + '%';
+    $('count').textContent = step && !done ? step + ' of ' + N : '';
+    $('back').hidden = done || step === 0;
+    $('next').hidden = done || (step > 0 && answers[step - 1] === null);
+    $('next').textContent = step === 0 ? 'Start' : step === N ? 'See my results' : 'Next';
+    if (linked) {
+      box.innerHTML = video(C.videoReport) + '<div class="note">' + C.note.map(t => '<p>' + esc(t) + '</p>').join('') + '</div>' + title('Full report', linked.date) + ring(scoreOf(linked.a)) + full(linked.a) +
+        top3('Your strengths', linked.a, true) + top3('Where to start', linked.a, false) + offer(linked.a) + '<div class="nav"><a class="btn primary" data-again href="' + esc(location.pathname) + '">Take the check-up again</a></div>';
+    } else if (shown) {
+      const prev = checks[checks.indexOf(shown) + 1], ok = shown.mail === 'sent' || shown.mail === 'sending';
+      const what = 'It shows all 12 statements, with why each one matters and what to try next.';
+      box.innerHTML = '<div class="sent"><h1 tabindex="-1">Your full report is ' + (ok ? 'on its way' : 'ready') + '</h1>' +
+        (ok ? '<span>' + (shown.mail === 'sent' ? "We've emailed it to " : "We're emailing it to ") + '<u>' + esc(get('-email')) + '</u>. ' + what + "</span><small>It comes from " + esc(C.sender) + ". Can't see it? Check your spam folder.</small>"
+          : '<span>' + (shown.mail === 'failed' ? "We couldn't email it this time, so open it here. " : '') + what + '</span><a class="btn primary" data-open="' + toCode(shown) + '" href="?r=' + toCode(shown) + '">Open my full report</a>' +
+            (PROTOTYPE ? '<small>Prototype: on the live site this is emailed as a private link.</small>' : '')) + '</div>' +
+        video(C.videoSummary) + title('Mini report', shown.date) + ring(scoreOf(shown.a), prev && scoreOf(prev.a)) + summary(shown.a) + offer(shown.a) +
+        (prev ? '<div class="card"><b>Previous check-up</b><span>' + esc(fmt(prev.date)) + '</span><button type="button" class="btn" id="prev">See my previous results</button></div>' : '');
+    } else if (step === 0) {
+      box.innerHTML = '<span class="eyebrow">Check-up</span><h1 tabindex="-1">' + esc(C.intro.question) + '</h1><p class="help">' + esc(C.intro.help) + '</p><ol class="how">' + C.intro.steps.map(s => '<li><span>' + esc(s) + '</span></li>').join('') + '</ol>' +
+        (C.intro.terms && C.intro.terms.length ? '<div class="terms">' + C.intro.terms.map(([t, d]) => '<p><b>' + esc(t) + '</b> ' + esc(d) + '</p>').join('') + '</div>' : '');
+    } else {
+      const cur = answers[step - 1];
+      box.innerHTML = '<h1 tabindex="-1">' + esc(Q[step - 1].t) + '</h1>' + (C.intro.hints || []).filter(([k]) => Q[step - 1].t.toLowerCase().includes(k.toLowerCase())).map(([, d]) => '<p class="hint">' + esc(d) + '</p>').join('') + '<div class="opts" role="group" aria-label="Your answer">' +
+        [['Agree', true], ['Disagree', false]].map(([s, v]) => '<button type="button" data-v="' + v + '" aria-pressed="' + (cur === v) + '">' + s + '</button>').join('') + '</div>';
+    }
+    if (focus) { const h = box.querySelector('h1'); if (h) h.focus(); scrollTo(0, 0); }
+  }
+
+  function forward() {
+    if (step < N) { step++; return render(true); }
+    shown = { id: Date.now().toString(36), date: Date.now(), a: answers }; checks.unshift(shown); save();
+    if (get('-email') || PROTOTYPE) sendReport(shown);
+    render(true);
+  }
+  $('next').onclick = () => { if (!moving) forward(); };
+  $('back').onclick = () => { if (!moving && step) { step--; render(true); } };
+  $('box').onclick = e => {
+    if (e.target.id === 'prev') { shown = Object.assign(checks[checks.indexOf(shown) + 1], { mail: 'ready' }); return render(true); }
+    // In the prototype, report links open in the page, because nothing is emailed and the address can't change.
+    const open = e.target.closest('[data-open]'), again = e.target.closest('[data-again]');
+    if (PROTOTYPE && open) { e.preventDefault(); linked = fromCode(open.dataset.open); return render(true); }
+    if (PROTOTYPE && again) { e.preventDefault(); linked = null; shown = null; step = 0; answers = blank(); return render(true); }
+    const b = e.target.closest('[data-v]'); if (!b || moving) return;
+    // Show the chosen answer in the highlight colour for a moment, then move on.
+    moving = true; answers[step - 1] = b.dataset.v === 'true';
+    $('box').querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    setTimeout(() => { moving = false; forward(); }, 250);
+  };
+
+  $('bName').textContent = $('gName').textContent = C.name; $('bTag').textContent = C.tagline;
+  $('foot').textContent = '\u00A9 ' + new Date().getFullYear() + ' ' + C.owner + '. All rights reserved. (' + C.version + ')';
+  $('gList').innerHTML = C.gate.bullets.map(b => '<li>' + esc(b) + '</li>').join('');
+  $('gDeal').innerHTML = '<b>' + esc(C.gate.dealBold) + '</b>' + esc(C.gate.deal); $('gConsent').textContent = C.gate.consent; $('gFine').textContent = C.gate.fine;
+
+  // Shown once on the live https site. Add ?gate to the address to see it on a local copy.
+  if (!linked && !get('-email') && (location.protocol === 'https:' || params.has('gate') || PROTOTYPE)) { $('gate').hidden = false; document.documentElement.style.overflow = 'hidden'; }
+  $('gForm').onsubmit = async e => {
+    e.preventDefault();
+    const email = $('gEmail').value.trim(), badEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), noTick = !$('gAgree').checked, go = $('gGo'), msg = $('gMsg');
+    $('gErrEmail').hidden = !badEmail; $('gErrAgree').hidden = !noTick; $('gEmail').setAttribute('aria-invalid', badEmail);
+    if (badEmail) return $('gEmail').focus(); if (noTick) return;
+    go.disabled = true; go.textContent = 'Starting\u2026'; msg.hidden = true;
+    try { await post('checkup-join', { email, consent: true }); put('-email', email); $('gate').hidden = true; document.documentElement.style.overflow = ''; }
+    catch (err) { msg.textContent = err.message; msg.hidden = false; go.disabled = false; go.textContent = 'Start my check-up'; }
+  };
+  // Inside a Claude artifact, a new version reloads the page: keep the step and answers across that reload. No effect on the live site.
+  const hot = window.claude && window.claude.hot;
+  if (hot && hot.snapshot) hot.snapshot(() => ({ step, answers }));
+  const start = d => { if (d && Array.isArray(d.answers) && d.answers.length === N && !shown && !linked) { answers = d.answers; step = Math.min(d.step | 0, N); } render(); };
+  if (hot && hot.ready) hot.ready(start); else start({});
+}
+</script>
+</body></html>
