@@ -277,9 +277,9 @@ const CONFIG = {
   };
 
   $('bName').textContent = $('gName').textContent = C.name; $('bTag').textContent = C.tagline;
-  $('foot').textContent = '\u00A9 ' + new Date().getFullYear() + ' ' + C.owner + '. All rights reserved. (' + C.version + ')';
+  $('foot').innerHTML = '\u00A9 ' + new Date().getFullYear() + ' ' + esc(C.owner) + '. All rights reserved. (' + esc(C.version) + ') <a href="/privacy.html" style="color:inherit">Privacy</a>';
   $('gList').innerHTML = C.gate.bullets.map(b => '<li>' + esc(b) + '</li>').join('');
-  $('gDeal').innerHTML = '<b>' + esc(C.gate.dealBold) + '</b>' + esc(C.gate.deal); $('gConsent').textContent = C.gate.consent; $('gFine').textContent = C.gate.fine;
+  $('gDeal').innerHTML = '<b>' + esc(C.gate.dealBold) + '</b>' + esc(C.gate.deal); $('gConsent').textContent = C.gate.consent; $('gFine').innerHTML = esc(C.gate.fine) + ' See our <a href="/privacy.html" target="_blank" rel="noopener" style="color:inherit">privacy policy</a>.';
 
   // Shown once on the live https site. Add ?gate to the address to see it on a local copy.
   if (!linked && !get('-email') && (location.protocol === 'https:' || params.has('gate') || PROTOTYPE)) { $('gate').hidden = false; document.documentElement.style.overflow = 'hidden'; }
