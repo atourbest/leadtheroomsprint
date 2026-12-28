@@ -2,7 +2,7 @@
    Re-brand by changing the variables below. */
 :root {
   --brand: #e02f75;          /* magenta */
-  --brand-dark: #c01f5f;     /* hover */
+  --brand-dark: #e31e54;     /* hover */
   --accent: #f9a03b;         /* orange */
   --grad: linear-gradient(90deg, #e02f75 0%, #f05a3c 55%, #f9a03b 100%);
   --bg: #0e1029;             /* deep navy page */
